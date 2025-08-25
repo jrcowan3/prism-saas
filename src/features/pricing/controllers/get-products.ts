@@ -11,7 +11,7 @@ export async function getSubscriptions() {
     .eq('metadata->type', 'subscription')
     .order('metadata->index')
     .order('unit_amount', { referencedTable: 'prices' });
-
+  console.log("data>>>>",data)
   if (error) {
     console.error(error.message);
   }
