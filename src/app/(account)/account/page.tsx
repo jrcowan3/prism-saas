@@ -29,7 +29,7 @@ export default async function AccountPage() {
       }
     }
   }
-
+  console.log('>>>>userProduct<<<<', userProduct);
   return (
     <section className='rounded-lg bg-black px-4 py-16'>
       <h1 className='mb-8 text-center'>Account</h1>
@@ -40,7 +40,9 @@ export default async function AccountPage() {
           footer={
             subscription ? (
               <Button size='sm' variant='secondary' asChild>
-                <Link href='/manage-subscription'>Manage your subscription</Link>
+                <Link href='/manage-subscription' prefetch={false}>
+                  Manage your subscription
+                </Link>
               </Button>
             ) : (
               <Button size='sm' variant='secondary' asChild>
@@ -50,7 +52,10 @@ export default async function AccountPage() {
           }
         >
           {userProduct && userPrice ? (
-            <PricingCard product={userProduct} price={userPrice} />
+            <>
+              <pre>{JSON.stringify(userProduct, null, 4)}</pre>
+              <PricingCard product={userProduct} price={userPrice} />
+            </>
           ) : (
             <p>You don&apos;t have an active subscription</p>
           )}
