@@ -15,7 +15,7 @@ export default async function AccountPage() {
   if (!session) {
     redirect('/login');
   }
-
+  console.log({ subscription, products });
   let userProduct: ProductWithPrices | undefined;
   let userPrice: Price | undefined;
 
