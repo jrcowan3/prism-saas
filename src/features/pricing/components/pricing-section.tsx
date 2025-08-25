@@ -1,13 +1,12 @@
 import Image from 'next/image';
 
 import { PricingCard } from '@/features/pricing/components/price-card';
-import { getProducts } from '@/features/pricing/controllers/get-products';
+import { getSubscriptions } from '@/features/pricing/controllers/get-products';
 
 import { createCheckoutAction } from '../actions/create-checkout-action';
 
 export async function PricingSection({ isPricingPage }: { isPricingPage?: boolean }) {
-  const products = await getProducts();
-
+  const products = await getSubscriptions();
   const HeadingLevel = isPricingPage ? 'h1' : 'h2';
 
   return (
